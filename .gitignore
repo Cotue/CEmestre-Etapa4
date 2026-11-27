@@ -1,0 +1,21 @@
+# .NET y Visual Studio
+**/[Bb]in/
+**/[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+**/TestResults/
+artifacts/
+publish/
+# Configuración privada/local
+.env
+.env.*
+*.pfx
+*.p12
+*.snk
+.vscode/
+# Resultados de corridas no aprobados para versionar
+/data/runs/
