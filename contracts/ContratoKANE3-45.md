@@ -2,7 +2,7 @@
 
 ## 1. Estado
 Línea base acordada. Sin código funcional.
-
+a
 ## 2. Archivos
 | Ruta | Origen | SHA-256 |
 |---|---|---|
