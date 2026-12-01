@@ -1,4 +1,4 @@
-﻿using CEmestre.Core.Domain;
+using CEmestre.Core.Domain;
 
 namespace CEmestre.Core.Tests.Domain;
 

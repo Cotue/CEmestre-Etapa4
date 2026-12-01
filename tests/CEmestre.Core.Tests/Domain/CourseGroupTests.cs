@@ -1,4 +1,4 @@
-﻿using CEmestre.Core.Domain;
+using CEmestre.Core.Domain;
 
 namespace CEmestre.Core.Tests.Domain;
 
@@ -14,14 +14,14 @@ public sealed class CourseGroupTests
         ]);
 
         Assert.AreEqual(1, group.Number);
-        Assert.AreEqual(2, group.Blocks.Count);
+        Assert.HasCount(2, group.Blocks);
     }
 
     [TestMethod]
     public void PermiteGrupoSinBloques()
     {
         var group = new CourseGroup(5, []);
-        Assert.AreEqual(0, group.Blocks.Count);
+        Assert.IsEmpty(group.Blocks);
     }
 
     [TestMethod]
@@ -47,7 +47,7 @@ public sealed class CourseGroupTests
 
         original.Add(new ScheduleBlock(WeekDay.Friday, 600, 700));
 
-        Assert.AreEqual(1, group.Blocks.Count);
+        Assert.HasCount(1, group.Blocks);
         Assert.ThrowsExactly<NotSupportedException>(
             () => ((IList<ScheduleBlock>)group.Blocks).Add(new ScheduleBlock(WeekDay.Friday, 600, 700)));
     }

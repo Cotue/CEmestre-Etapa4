@@ -1,4 +1,4 @@
-﻿using CEmestre.Core.Domain;
+using CEmestre.Core.Domain;
 
 namespace CEmestre.Core.Tests.Domain;
 
@@ -17,7 +17,7 @@ public sealed class CourseTests
         Assert.AreEqual(3, course.Credits);
         Assert.AreEqual("computadores", course.Career);
         Assert.AreEqual("computadores", course.Area);
-        Assert.AreEqual(2, course.Groups.Count);
+        Assert.HasCount(2, course.Groups);
     }
 
     [TestMethod]
@@ -68,6 +68,6 @@ public sealed class CourseTests
 
         original.Add(G(2));
 
-        Assert.AreEqual(1, course.Groups.Count);
+        Assert.HasCount(1, course.Groups);
     }
 }
