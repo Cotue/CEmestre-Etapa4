@@ -1,4 +1,5 @@
-﻿using System.Text;
+using System.Diagnostics;
+using System.Text;
 using CEmestre.Core.Application;
 using CEmestre.Core.Domain;
 using CEmestre.Core.IO;
@@ -15,6 +16,8 @@ public partial class MainForm : Form
     private bool _suppressUiEvents;
     private bool _hasPendingInputs;
     private string? _lastLoadError;
+    private bool _isLoading;
+    private double? _lastLoadMilliseconds;
 
     public MainForm()
     {
@@ -119,7 +122,7 @@ public partial class MainForm : Form
 
     private void OnInputPathChanged(object? sender, EventArgs e)
     {
-        if (_suppressUiEvents)
+        if (_suppressUiEvents || _isLoading)
             return;
 
         _hasPendingInputs = true;
@@ -129,21 +132,26 @@ public partial class MainForm : Form
 
     private void LoadCombinations()
     {
-        if (_source is null || _session is null)
+        if (_source is null || _session is null || _isLoading)
             return;
 
         string catalogPath = txtCatalogPath.Text.Trim();
         string evaluationPath = txtEvaluationPath.Text.Trim();
+        _lastLoadMilliseconds = null;
 
         if (string.IsNullOrWhiteSpace(catalogPath) || string.IsNullOrWhiteSpace(evaluationPath))
         {
+            _session.Clear();
+            _hasPendingInputs = false;
             _lastLoadError = "Debe indicar ambas rutas (catálogo y evaluación) antes de cargar.";
-            UpdateStatusBar();
+            RefreshView();
             MessageBox.Show(this, _lastLoadError, "Rutas incompletas", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 
-        SetControlsEnabled(false);
+        SetLoadingState(true);
+        var stopwatch = Stopwatch.StartNew();
+        DataLoadException? loadError = null;
         try
         {
             CombinationDataset dataset = _source.Load(catalogPath, evaluationPath);
@@ -151,24 +159,29 @@ public partial class MainForm : Form
             _hasPendingInputs = false;
             _lastLoadError = null;
             RefreshView();
+            _lastLoadMilliseconds = stopwatch.Elapsed.TotalMilliseconds;
         }
         catch (DataLoadException ex)
         {
             _session.Clear();
             _hasPendingInputs = false;
-            _lastLoadError = $"Error [{ex.Code}]: {ex.Message}";
+            _lastLoadError = $"Error [{ex.Code}]: {ex.Message} (Archivo: {ex.FilePath})";
+            loadError = ex;
             RefreshView();
-            MessageBox.Show(this, $"{ex.Code}: {ex.Message}", "Error al cargar datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally
         {
-            SetControlsEnabled(true);
+            stopwatch.Stop();
+            SetLoadingState(false);
         }
+
+        if (loadError is not null)
+            MessageBox.Show(this, _lastLoadError, "Error al cargar datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 
     private void OnCriterionChanged(object? sender, EventArgs e)
     {
-        if (_suppressUiEvents || _session is null)
+        if (_suppressUiEvents || _isLoading || _session is null)
             return;
 
         if (cmbCriterion.SelectedItem is IOrderingCriterion selectedCriterion)
@@ -180,7 +193,7 @@ public partial class MainForm : Form
 
     private void OnCombinationSelectionChanged(object? sender, EventArgs e)
     {
-        if (_suppressUiEvents || _session is null)
+        if (_suppressUiEvents || _isLoading || _session is null)
             return;
 
         if (dgvCombinations.SelectedRows.Count == 0)
@@ -280,6 +293,12 @@ public partial class MainForm : Form
 
     private void UpdateStatusBar()
     {
+        if (_isLoading)
+        {
+            lblStatus.Text = "Cargando...";
+            return;
+        }
+
         if (_lastLoadError is not null)
         {
             lblStatus.Text = _lastLoadError;
@@ -301,22 +320,28 @@ public partial class MainForm : Form
         int total = _session.Dataset.Combinations.Count;
         if (total == 0)
         {
-            lblStatus.Text = "Dataset vacío (0 combinaciones).";
+            lblStatus.Text = "Dataset vacío (0 combinaciones)." + LoadTimeText();
             return;
         }
 
         int validCount = _session.Dataset.Combinations.Count(c => c.IsAccepted);
-        lblStatus.Text = $"Cargado: {total} combinaciones, {validCount} válidas.";
+        lblStatus.Text = (validCount == 0
+            ? $"Cargado: {total} combinaciones, 0 válidas. Todas rechazadas."
+            : $"Cargado: {total} combinaciones, {validCount} válidas.") + LoadTimeText();
     }
 
-    private void SetControlsEnabled(bool enabled)
+    private string LoadTimeText() => _lastLoadMilliseconds is double milliseconds
+        ? $" | Carga y actualización: {milliseconds:F1} ms."
+        : string.Empty;
+
+    private void SetLoadingState(bool loading)
     {
-        txtCatalogPath.Enabled = enabled;
-        btnBrowseCatalog.Enabled = enabled;
-        txtEvaluationPath.Enabled = enabled;
-        btnBrowseEvaluation.Enabled = enabled;
-        btnLoad.Enabled = enabled;
-        cmbCriterion.Enabled = enabled;
-        dgvCombinations.Enabled = enabled;
+        _isLoading = loading;
+        rootLayout.Enabled = !loading;
+        UseWaitCursor = loading;
+        UpdateStatusBar();
+        // Pintar el indicador antes de entrar en la carga síncrona, sin DoEvents.
+        if (loading)
+            statusStrip.Refresh();
     }
 }
