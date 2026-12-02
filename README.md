@@ -51,3 +51,22 @@ La publicación se distribuye con toda su carpeta. Comandos y evidencia reales d
 ## Trabajo en equipo
 
 Revisar dependencias en el backlog antes de iniciar una historia. IDs E4 son referencias de planificación hasta que el equipo cree tickets reales. Rama de integración, nombres de ramas y responsables nominales se acuerdan en E4-01. No mezclar a main sin autorización del equipo. Commits significativos de todos, revisión cruzada, pruebas específicas y regresión. Contratos individuales en `contracts/` siguiendo la plantilla. No versionar bin/obj/.vs/publicación, datos sensibles ni corridas no autorizadas. Mantener evidencias DI/AC desde el inicio; documentos PDF separados para el 2 de diciembre de 2026 a las 08:00, último commit ese día.
+
+## Etapa 4 (C# / WinForms)
+
+### Requisitos
+- .NET SDK 10.0.404 (fijado por `global.json`)
+- Visual Studio Community 2026 con la carga de trabajo "Desarrollo de escritorio de .NET"
+
+### Estructura
+- `src/CEmestre.Core`: lógica (dominio, lectores, adaptador, estrategias). No depende de WinForms.
+- `src/CEmestre.Desktop`: interfaz WinForms. Depende de Core.
+- `tests/CEmestre.Core.Tests`: pruebas MSTest de Core.
+
+### Comandos
+```powershell
+dotnet restore CEmestre.sln
+dotnet build CEmestre.sln
+dotnet test CEmestre.sln
+dotnet run --project src/CEmestre.Desktop/CEmestre.Desktop.csproj
+```
