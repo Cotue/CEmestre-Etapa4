@@ -15,6 +15,7 @@ param(
 )
 
 Set-StrictMode -Version Latest
+if ($Origen -eq '') { $Origen = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path }
 $ErrorActionPreference = 'Stop'
 
 if (Test-Path $Destino) { throw "Ya existe $Destino; indique otro -Destino." }
