@@ -215,7 +215,7 @@ git status --short --untracked-files=all
 
 ## 7. Criterios de aceptación
 
-| CA | Estado | Evidencia / condición pendiente |
+| CA | Estado | Evidencia / condición completado |
 |---|---|---|
 | 1. Proyección exacta, estable, vacíos y rechazadas | Verificado por confirmación | Código y 9 casos específicos preparados; integrante confirmó pruebas en verde. |
 | 2. Control, columnas, escala, texto completo y scroll | Implementado; verificación final pendiente | Pruebas estáticas iniciales confirmadas; comprobar texto y geometría en versión dinámica. |
