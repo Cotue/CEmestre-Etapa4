@@ -8,7 +8,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string] $Origen = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
+    [string] $Origen = '',
     [Parameter(Mandatory)] [string] $Rama,
     [string] $Destino = (Join-Path ([IO.Path]::GetTempPath()) ('cemestre-e4-11-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))),
     [switch] $SinAbrir
