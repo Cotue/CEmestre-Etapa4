@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "combinaciones": [
+    {
+      "selecciones": [
+        {
+          "curso": "CE1101",
+          "grupo": 1,
+          "creditos": 3,
+          "carrera": "computadores",
+          "area": "computadores"
+        },
+        {
+          "curso": "MA1403",
+          "grupo": 4,
+          "creditos": 4,
+          "carrera": "matematica",
+          "area": "matematicas"
+        }
+      ],
+      "creditosTotales": 7,
+      "cumple": true,
+      "razon": null
+    },
+    {
+      "selecciones": [
+        {
+          "curso": "CE1101",
+          "grupo": 2147483647,
+          "creditos": 3,
+          "carrera": "computadores",
+          "area": "computadores"
+        }
+      ],
+      "creditosTotales": 3,
+      "cumple": false,
+      "razon": {
+        "codigo": "BALANCE_CARRERA",
+        "carrera": "computadores"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+﻿Corrida E4-11: ic-20261202-1807
+Parametros: Plan IC; TSV C:\Users\yoelr\OneDrive\Documentos\GitHub\Paradogmas\data\clean\compu_V3.tsv; preferencias C:\Users\yoelr\OneDrive\Documentos\GitHub\ParadogmasRKT\tests\fixtures\preferences\preferencias_ic.json; historial C:\Users\yoelr\OneDrive\Documentos\GitHub\Paradogmas\data\historiales\historial.txt (MA0101 FI1101 MA1102 FI1102 FI1201); politica C:\Users\yoelr\OneDrive\Documentos\GitHub\ParadogmasPL\data\policy\politica.pl
+Inicio: 2026-12-02T18:07:15.1030551-06:00 en EYTHAN
+
+=== C (catalogo)
+Directorio: C:\Users\yoelr\OneDrive\Documentos\GitHub\Paradogmas
+Comando: mingw32-make clean; if ($LASTEXITCODE -eq 0) { mingw32-make }; if ($LASTEXITCODE -eq 0) { .\cemestre.exe "C:\Users\yoelr\OneDrive\Documentos\GitHub\Paradogmas\data\clean\compu_V3.tsv" "C:\Users\yoelr\OneDrive\Documentos\GitHub\Paradogmas\data\historiales\historial.txt" salida_e4_11_ic.json IC }
+  rm -f src/main.o src/models/catalog.o src/models/code_list.o src/models/course.o src/models/group.o src/models/schedule.o src/models/student_history.o src/validator.o src/career_mapping.o src/catalog_parser.o src/history_parser.o src/eligibility.o src/conflict_detector.o src/serializer.o cemestre *.exe
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/main.c -o src/main.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/models/catalog.c -o src/models/catalog.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/models/code_list.c -o src/models/code_list.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/models/course.c -o src/models/course.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/models/group.c -o src/models/group.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/models/schedule.c -o src/models/schedule.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/models/student_history.c -o src/models/student_history.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/validator.c -o src/validator.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/career_mapping.c -o src/career_mapping.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/catalog_parser.c -o src/catalog_parser.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/history_parser.c -o src/history_parser.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/eligibility.c -o src/eligibility.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/conflict_detector.c -o src/conflict_detector.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -c src/serializer.c -o src/serializer.o
+  gcc -Wall -Wextra -std=c11 -Iinclude -Iinclude/models -o cemestre src/main.o src/models/catalog.o src/models/code_list.o src/models/course.o src/models/group.o src/models/schedule.o src/models/student_history.o src/validator.o src/career_mapping.o src/catalog_parser.o src/history_parser.o src/eligibility.o src/conflict_detector.o src/serializer.o
+  Carga exitosa. Archivo JSON generado en: salida_e4_11_ic.json
+Exit code: 0; duracion: 1 957 ms
+
+=== Racket (generar)
+Directorio: C:\Users\yoelr\OneDrive\Documentos\GitHub\ParadogmasRKT
+Comando: racket src/main.rkt "C:\Users\yoelr\OneDrive\Documentos\GitHub\Paradogmas\salida_e4_11_ic.json" "C:\Users\yoelr\OneDrive\Documentos\GitHub\ParadogmasRKT\tests\fixtures\preferences\preferencias_ic.json" combinaciones_e4_11_ic.json
+Exit code: 0; duracion: 5 535 ms
+
+=== Prolog (evaluar)
+Directorio: C:\Users\yoelr\OneDrive\Documentos\GitHub\ParadogmasPL
+Comando: swipl -q -s src/main.pl -- "C:\Users\yoelr\OneDrive\Documentos\GitHub\ParadogmasRKT\combinaciones_e4_11_ic.json" "C:\Users\yoelr\OneDrive\Documentos\GitHub\ParadogmasPL\data\policy\politica.pl" data/output/evaluacion_e4_11_ic.json
+  Evaluacion completada: 48 combinaciones (28 cumplen, 20 rechazadas).
+  Cursos evaluados (combinaciones que los incluyen):
+    CE1101: 48
+    CE1104: 32
+    CI1407: 16
+    FI1202: 32
+    MA1403: 32
+    SE1106: 24
+    SE1107: 8
+    SE1201: 24
+    SE1221: 24
+  Resultados escritos en: data/output/evaluacion_e4_11_ic.json
+Exit code: 0; duracion: 239 ms
+
+Corrida completa en C:\Users\yoelr\source\repos\CEmestre-Etapa4\data\runs\ic-20261202-1807

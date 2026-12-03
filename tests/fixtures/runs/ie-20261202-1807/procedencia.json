@@ -1,0 +1,93 @@
+﻿{
+    "corrida":  "ie-20261202-1807",
+    "parametros":  "Plan IE; TSV C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\Paradogmas\\data\\clean\\electro_V3.tsv; preferencias C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\ParadogmasRKT\\tests\\fixtures\\preferences\\preferencias_ie.json; historial C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\Paradogmas\\data\\historiales\\historial.txt (MA0101 FI1101 MA1102 FI1102 FI1201); politica C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\ParadogmasPL\\data\\policy\\politica.pl",
+    "equipo":  "EYTHAN",
+    "sistema":  "Microsoft Windows NT 10.0.26200.0",
+    "fechaInicio":  "2026-12-02T18:07:23.3730820-06:00",
+    "fechaFin":  "2026-12-02T18:07:28.5285667-06:00",
+    "versiones":  {
+
+                  },
+    "entradas":  [
+                     {
+                         "original":  "C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\Paradogmas\\data\\clean\\electro_V3.tsv",
+                         "archivo":  "entradas/electro_V3.tsv",
+                         "bytes":  53624,
+                         "sha256":  "a90ff713200371d2b227314eedeb630fad148213d057e4c974362d159a906ce4"
+                     },
+                     {
+                         "original":  "C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\Paradogmas\\data\\historiales\\historial.txt",
+                         "archivo":  "entradas/historial.txt",
+                         "bytes":  40,
+                         "sha256":  "457c9546776d33b53a25aaa726ecdfae17f9dad1b16fd65903e87a6052bb160a"
+                     },
+                     {
+                         "original":  "C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\ParadogmasRKT\\tests\\fixtures\\preferences\\preferencias_ie.json",
+                         "archivo":  "entradas/preferencias_ie.json",
+                         "bytes":  608,
+                         "sha256":  "c49c813a3b425b4f045b12aabd02a885beb39fef3eabc8126defa73651c2f01d"
+                     },
+                     {
+                         "original":  "C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\ParadogmasPL\\data\\policy\\politica.pl",
+                         "archivo":  "entradas/politica.pl",
+                         "bytes":  1669,
+                         "sha256":  "104b5ef1e9b59c83e77742645cb1338211e7e08f6d49f20255665ab18a26474f"
+                     }
+                 ],
+    "pasos":  [
+                  {
+                      "etapa":  "C (catalogo)",
+                      "directorio":  "C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\Paradogmas",
+                      "comando":  "mingw32-make clean; if ($LASTEXITCODE -eq 0) { mingw32-make }; if ($LASTEXITCODE -eq 0) { .\\cemestre.exe \"C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\Paradogmas\\data\\clean\\electro_V3.tsv\" \"C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\Paradogmas\\data\\historiales\\historial.txt\" salida_e4_11_ie.json IE }",
+                      "git":  {
+                                  "commit":  "eb1ede6164ff448334b3595627e4cc105b0b8548",
+                                  "cambiosSinCommit":  true
+                              },
+                      "inicio":  "2026-12-02T18:07:23.4159121-06:00",
+                      "exitCode":  0,
+                      "duracionMs":  2085.5,
+                      "salida":  {
+                                     "original":  "C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\Paradogmas\\salida_e4_11_ie.json",
+                                     "archivo":  "catalogo.json",
+                                     "bytes":  1746833,
+                                     "sha256":  "53bbb051ca27653c78fe79b3cb098393e83a41880be83405f775f3aefcf3b0d2"
+                                 }
+                  },
+                  {
+                      "etapa":  "Racket (generar)",
+                      "directorio":  "C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\ParadogmasRKT",
+                      "comando":  "racket src/main.rkt \"C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\Paradogmas\\salida_e4_11_ie.json\" \"C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\ParadogmasRKT\\tests\\fixtures\\preferences\\preferencias_ie.json\" combinaciones_e4_11_ie.json",
+                      "git":  {
+                                  "commit":  "6eb4b1a083cd922ae61ccc2df194a6c07349dbba",
+                                  "cambiosSinCommit":  true
+                              },
+                      "inicio":  "2026-12-02T18:07:25.6582029-06:00",
+                      "exitCode":  0,
+                      "duracionMs":  2349.6,
+                      "salida":  {
+                                     "original":  "C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\ParadogmasRKT\\combinaciones_e4_11_ie.json",
+                                     "archivo":  "combinaciones.json",
+                                     "bytes":  126869,
+                                     "sha256":  "34028e2faf9fffb0ba8e37971a050c6663bb1de8d61cf96a1bdd8e85a9b63645"
+                                 }
+                  },
+                  {
+                      "etapa":  "Prolog (evaluar)",
+                      "directorio":  "C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\ParadogmasPL",
+                      "comando":  "swipl -q -s src/main.pl -- \"C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\ParadogmasRKT\\combinaciones_e4_11_ie.json\" \"C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\ParadogmasPL\\data\\policy\\politica.pl\" data/output/evaluacion_e4_11_ie.json",
+                      "git":  {
+                                  "commit":  "abad1f8c1af7ee4b107ec60f92f85b6e0e1ab4fe",
+                                  "cambiosSinCommit":  true
+                              },
+                      "inicio":  "2026-12-02T18:07:28.1498076-06:00",
+                      "exitCode":  0,
+                      "duracionMs":  272.2,
+                      "salida":  {
+                                     "original":  "C:\\Users\\yoelr\\OneDrive\\Documentos\\GitHub\\ParadogmasPL\\data\\output\\evaluacion_e4_11_ie.json",
+                                     "archivo":  "evaluacion.json",
+                                     "bytes":  193040,
+                                     "sha256":  "ea146bacce892fcc79e331ff0de6d16bb7042816e16701d419f80379a4dcc3ca"
+                                 }
+                  }
+              ]
+}

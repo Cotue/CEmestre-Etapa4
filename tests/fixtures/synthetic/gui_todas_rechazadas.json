@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0",
+  "combinaciones": [
+    {
+      "selecciones": [
+        {
+          "curso": "CE1101",
+          "grupo": 1,
+          "creditos": 3,
+          "carrera": "computadores",
+          "area": "computadores"
+        }
+      ],
+      "creditosTotales": 3,
+      "cumple": false,
+      "razon": {
+        "codigo": "BALANCE_CARRERA",
+        "carrera": "computadores"
+      }
+    },
+    {
+      "selecciones": [
+        {
+          "curso": "CE1101",
+          "grupo": 1,
+          "creditos": 3,
+          "carrera": "computadores",
+          "area": "computadores"
+        },
+        {
+          "curso": "CE1104",
+          "grupo": 2,
+          "creditos": 3,
+          "carrera": "computadores",
+          "area": "computadores"
+        }
+      ],
+      "creditosTotales": 6,
+      "cumple": false,
+      "razon": {
+        "codigo": "LIMITE_AREA",
+        "area": "computadores"
+      }
+    },
+    {
+      "selecciones": [
+        {
+          "curso": "CE1101",
+          "grupo": 3,
+          "creditos": 3,
+          "carrera": "computadores",
+          "area": "computadores"
+        },
+        {
+          "curso": "MA1403",
+          "grupo": 4,
+          "creditos": 4,
+          "carrera": "matematica",
+          "area": "matematicas"
+        }
+      ],
+      "creditosTotales": 7,
+      "cumple": false,
+      "razon": {
+        "codigo": "INCOMPATIBILIDAD",
+        "cursoA": "CE1101",
+        "cursoB": "MA1403"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "3.0",
+  "creditos": {
+    "min": 8,
+    "max": 14
+  },
+  "cursosInteres": [
+    { "curso": "CA2125", "grupos": [5] },
+    { "curso": "MI2101", "grupos": [4] },
+    { "curso": "MA1103", "grupos": [9] },
+    { "curso": "QU1106", "grupos": [7] },
+    { "curso": "QU1102", "grupos": [16] },
+    { "curso": "CI1407", "grupos": [2] },
+    { "curso": "FI2103", "grupos": [8] },
+    { "curso": "SE1221", "grupos": [1] },
+    { "curso": "SE1222", "grupos": [1] },
+    { "curso": "SE1106", "grupos": [1] },
+    { "curso": "SE1107", "grupos": [2] },
+    { "curso": "SE1201", "grupos": [4] }
+  ]
+}
