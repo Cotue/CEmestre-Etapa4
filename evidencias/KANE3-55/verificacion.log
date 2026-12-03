@@ -1,0 +1,86 @@
+﻿Verificacion E4-11 de publicacion
+Inicio: 2026-12-02T18:27:43.4858438-06:00 en EYTHAN (Microsoft Windows NT 10.0.26200.0)
+Origen: C:\Users\yoelr\source\repos\CEmestre-Etapa4  Rama: feature/KANE3-55
+
+=== git clone
+Directorio: C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743
+Comando: git clone --branch $Rama --single-branch $Origen $clon
+  Cloning into 'C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon'...
+  done.
+git clone: exit code 0 (0,4 s)
+
+=== git log -1
+Directorio: C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon
+Comando: git log -1 --format='%H %an %ad %s'
+  c9e7781549d5689ebf06de43918c85f249a2fbde yoel4545 Wed Dec 2 18:27:24 2026 -0600 KANE3-55: fixtures de corridas sin conversion de saltos de linea
+git log -1: exit code 0 (0,0 s)
+
+=== dotnet --version
+Directorio: C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon
+Comando: dotnet --version
+  10.0.404
+dotnet --version: exit code 0 (0,2 s)
+
+=== dotnet restore
+Directorio: C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon
+Comando: dotnet restore CEmestre.sln
+    Determinando los proyectos que se van a restaurar...
+    Se ha restaurado C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon\src\CEmestre.Desktop\CEmestre.Desktop.csproj (en 70 ms).
+    Se ha restaurado C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon\src\CEmestre.Core\CEmestre.Core.csproj (en 65 ms).
+    Se ha restaurado C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon\tests\CEmestre.Core.Tests\CEmestre.Core.Tests.csproj (en 188 ms).
+dotnet restore: exit code 0 (1,0 s)
+
+=== dotnet build Release
+Directorio: C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon
+Comando: dotnet build CEmestre.sln -c Release --no-restore
+    CEmestre.Core -> C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon\src\CEmestre.Core\bin\Release\net10.0\CEmestre.Core.dll
+    CEmestre.Desktop -> C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon\src\CEmestre.Desktop\bin\Release\net10.0-windows\CEmestre.Desktop.dll
+    CEmestre.Core.Tests -> C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon\tests\CEmestre.Core.Tests\bin\Release\net10.0\CEmestre.Core.Tests.dll
+  
+  Compilaci├│n correcta.
+      0 Advertencia(s)
+      0 Errores
+  
+  Tiempo transcurrido 00:00:02.71
+dotnet build Release: exit code 0 (3,0 s)
+
+=== dotnet test Release
+Directorio: C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon
+Comando: dotnet test CEmestre.sln -c Release --no-build
+  Serie de pruebas para C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon\tests\CEmestre.Core.Tests\bin\Release\net10.0\CEmestre.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+  1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  
+  Correctas! - Con error:     0, Superado:   242, Omitido:     0, Total:   242, Duraci├│n: 1 s - CEmestre.Core.Tests.dll (net10.0)
+dotnet test Release: exit code 0 (3,3 s)
+
+=== dotnet publish win-x64 self-contained
+Directorio: C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon
+Comando: dotnet publish src/CEmestre.Desktop/CEmestre.Desktop.csproj -c Release -r win-x64 --self-contained true -o artifacts/publish/win-x64
+    Determinando los proyectos que se van a restaurar...
+    Se ha restaurado C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon\src\CEmestre.Core\CEmestre.Core.csproj (en 4,39 s).
+    Se ha restaurado C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon\src\CEmestre.Desktop\CEmestre.Desktop.csproj (en 4,4 s).
+    CEmestre.Core -> C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon\src\CEmestre.Core\bin\Release\net10.0\CEmestre.Core.dll
+    CEmestre.Desktop -> C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon\src\CEmestre.Desktop\bin\Release\net10.0-windows\win-x64\CEmestre.Desktop.dll
+    CEmestre.Desktop -> C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\clon\artifacts\publish\win-x64\
+dotnet publish win-x64 self-contained: exit code 0 (6,7 s)
+Reporte de mediciones copiado: C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\mediciones-e4-11.md
+
+Publicacion fuera del repo: C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\CEmestre-win-x64
+Archivos: 273; tamano total: 117,4 MB; SHA-256 del exe: d28880827fb20a967eab32a5ace51d58a4dbb6bb66867224a2688c0d08ff3f2b
+Zip para el equipo de defensa: C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743\CEmestre-win-x64.zip
+
+=== Ejecucion de la carpeta publicada (fuera del repo)
+Ejecucion: ventana iniciada (PID 31000). Probar carga con data\runs y cerrar la ventana.
+Ejecucion: ventana cerrada por el usuario, exit code 0
+
+=== Resumen
+git clone: exit code 0 (0,4 s)
+git log -1: exit code 0 (0,0 s)
+dotnet --version: exit code 0 (0,2 s)
+dotnet restore: exit code 0 (1,0 s)
+dotnet build Release: exit code 0 (3,0 s)
+dotnet test Release: exit code 0 (3,3 s)
+dotnet publish win-x64 self-contained: exit code 0 (6,7 s)
+Ejecucion: ventana iniciada (PID 31000). Probar carga con data\runs y cerrar la ventana.
+Ejecucion: ventana cerrada por el usuario, exit code 0
+Todo en: C:\Users\yoelr\AppData\Local\Temp\cemestre-e4-11-20261202-182743
